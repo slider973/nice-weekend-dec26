@@ -4,79 +4,97 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nice · 18–20 décembre 2026 · Jonathan, Anna, Nano & Eliyah</title>
+<title>Week-end à Nice avec Nano · 18–20 décembre</title>
 <style>
-  :root{
-    --sea:#0b5c8a; --sea2:#1c86c2; --sand:#fbf5ec; --ink:#1d2733; --muted:#66727f;
-    --sun:#f2a93b; --rain:#5b7fa6; --ok:#2e8b57; --warn:#c0582b; --card:#ffffff; --line:#e7ded1;
-  }
+  :root{--sea:#0b5c8a;--sea2:#1c86c2;--sand:#fbf5ec;--ink:#1d2733;--muted:#66727f;--sun:#f2a93b;--rain:#5b7fa6;--ok:#2e8b57;--no:#c0392b;--warn:#c0582b;--card:#fff;--line:#e7ded1}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.45}
-  header{background:linear-gradient(135deg,#0b5c8a 0%,#1c86c2 55%,#f2a93b 140%);color:#fff;padding:34px 20px 70px;position:relative;overflow:hidden}
+  header{background:linear-gradient(135deg,#0b5c8a 0%,#1c86c2 55%,#f2a93b 140%);color:#fff;padding:30px 18px 64px;position:relative;overflow:hidden}
   header:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-40px;height:80px;background:var(--sand);border-radius:50% 50% 0 0}
-  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
-  h1{margin:0 0 6px;font-size:30px;letter-spacing:-.5px}
-  header p{margin:0;opacity:.92}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 14px}
+  h1{margin:0 0 6px;font-size:28px;letter-spacing:-.5px}
+  header p{margin:0;opacity:.93}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:999px;font-size:13px}
-  main{margin-top:-30px;position:relative;z-index:1}
+  main{margin-top:-28px;position:relative;z-index:1}
   section{margin:22px 0}
-  h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 2px 10px rgba(20,40,60,.05)}
+  h2{font-size:20px;margin:0 0 10px}
+  h3{font-size:16px;margin:16px 0 8px;color:var(--sea)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(20,40,60,.05)}
   .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .small{font-size:13px;color:var(--muted)}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-right:4px}
+  .t-dry{background:#fff1d9;color:#a56a00}.t-wet{background:#e6eef7;color:var(--sea)}.t-c{background:#fdeee2;color:var(--warn)}.t-free{background:#e3f3ea;color:var(--ok)}
   .flight{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .flight .t{font-size:26px;font-weight:700;color:var(--sea)}
+  .flight .t{font-size:24px;font-weight:700;color:var(--sea)}
   .flight .arrow{flex:1;border-top:2px dashed #bcd3e3;margin:0 6px;position:relative}
   .flight .arrow:after{content:"✈";position:absolute;right:-4px;top:-13px;color:var(--sea2)}
-  .small{font-size:13px;color:var(--muted)}
-  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;vertical-align:middle}
-  .v{background:#e3f3ea;color:var(--ok)} .c{background:#fdeee2;color:var(--warn)} .i{background:#e6eef7;color:var(--sea)}
   .alert{border-left:5px solid var(--warn);background:#fff7f1}
-  /* météo */
-  .wx{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;align-items:center}
-  .bars{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;align-items:end;height:70px}
-  .bar{border-radius:4px 4px 0 0;background:var(--rain);position:relative}
-  .bar.dry{background:var(--sun)}
+  .who{position:sticky;top:0;z-index:5;background:rgba(251,245,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0}
+  .who .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pbtn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .pbtn.on{border-color:var(--sea);background:var(--sea);color:#fff}
+  #sync{margin-left:auto;font-size:12px;color:var(--muted)}
+  .wx{display:grid;grid-template-columns:66px 1fr;gap:6px 10px;align-items:center}
+  .bars{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;align-items:end;height:60px}
+  .bar{border-radius:4px 4px 0 0;background:var(--rain)} .bar.dry{background:var(--sun)}
   .hours{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;font-size:10px;color:var(--muted);text-align:center}
-  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
-  .legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-  .legend .l1:before{background:var(--sun)} .legend .l2:before{background:var(--rain)}
-  /* timeline */
-  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .dayhead{padding:12px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
-  .fri{background:linear-gradient(90deg,#24344d,#3d5a80)} .sat{background:linear-gradient(90deg,#4f6d8f,#7aa0c4)} .sun{background:linear-gradient(90deg,#d98a2b,#f2b84b)}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+  .dayhead{padding:12px 16px;color:#fff}
+  .sat{background:linear-gradient(90deg,#4f6d8f,#7aa0c4)} .sun{background:linear-gradient(90deg,#d98a2b,#f2b84b)} .fri{background:linear-gradient(90deg,#24344d,#3d5a80)}
   .dayhead b{font-size:18px}
-  .tl{list-style:none;margin:0;padding:8px 18px 14px}
-  .tl li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
-  .tl li:last-child{border-bottom:0}
-  .tl .h{font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums}
-  .tl .what{font-weight:600}
-  .tl .det{font-size:13.5px;color:#3c4752;margin-top:2px}
-  .tl .alt{margin-top:6px;font-size:13px;background:#f3f7fb;border-radius:8px;padding:6px 9px}
-  .kid:before{content:"🧒 ";}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
-  .todo li{margin:6px 0}
+  .slot{padding:4px 16px 10px}
+  .slot h4{margin:12px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .fixed{background:#f3f7fb;border-radius:10px;padding:8px 10px;font-size:14px;margin:6px 0}
+  .act{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;transition:border-color .2s}
+  .act.yes{border-color:#9fd3b5;background:#f6fcf8} .act.no{border-color:#efb5ad;background:#fdf6f5}
+  .act .ttl{font-weight:700}
+  .act .det{font-size:13.5px;color:#3c4752;margin-top:3px}
+  .act .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .votes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+  .vb{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 11px;font-size:15px;cursor:pointer}
+  .vb.on.up{background:#2e8b57;color:#fff;border-color:#2e8b57} .vb.on.down{background:#c0392b;color:#fff;border-color:#c0392b}
+  .who3{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
+  .pill{font-size:12px;border-radius:999px;padding:2px 8px;background:#eef1f4;color:#556}
+  .pill.up{background:#dff2e7;color:#1f6b42} .pill.down{background:#f9e0dc;color:#9b2c1f}
+  .cmt{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;display:none}
+  .act.open .cmt{display:block}
+  .cmts{font-size:12.5px;color:#4a5560;margin-top:5px}
+  .linkbtn{background:none;border:0;color:var(--sea);font-size:12.5px;cursor:pointer;padding:0}
+  .sum li{margin:5px 0}
+  .ok3{color:var(--ok);font-weight:700}
   footer{font-size:12px;color:var(--muted);padding:10px 0 40px}
-  footer a{color:var(--sea)}
-  @media (max-width:520px){h1{font-size:24px}.flight .t{font-size:21px}.tl li{grid-template-columns:52px 1fr}}
+  footer a,.hint a{color:var(--sea)}
+  .hint{font-size:13px;background:#fffbe9;border:1px solid #f1e2a8;border-radius:10px;padding:8px 10px}
+  @media (max-width:520px){h1{font-size:23px}.flight .t{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>Nice · 18 → 20 décembre 2026</h1>
-    <p>Jonathan & Anna chez Nano, avec Eliyah (3 ans et demi) · en transports en commun</p>
+    <h1>Week-end à Nice avec Nano</h1>
+    <p>Jonathan, Anna, Nano et la petite Eliyah (3 ans et demi) · du 18 au 20 décembre 2026</p>
     <div class="chips">
-      <span class="chip">🏨 OKKO Nice Aéroport · tram Grand Arénas</span>
-      <span class="chip">🏡 Nano à Saint-Isidore (tram 3)</span>
-      <span class="chip">🎒 petit bagage sous le siège</span>
+      <span class="chip">🏨 OKKO Nice Aéroport (Grand Arénas)</span>
+      <span class="chip">☀️ Nano nous rejoint à l'hôtel le matin</span>
+      <span class="chip">🚋 Sur place : tram</span>
     </div>
   </div>
 </header>
 
+<div class="who"><div class="wrap">
+  <span style="font-size:14px;font-weight:600">C'est qui ?</span>
+  <button class="pbtn" data-p="Jonathan">Jonathan</button>
+  <button class="pbtn" data-p="Anna">Anna</button>
+  <button class="pbtn" data-p="Nano">Nano</button>
+  <span id="sync">…</span>
+</div></div>
+
 <main class="wrap">
+
+<section>
+  <div class="hint">👉 Choisis ton prénom en haut, puis réponds <b>👍 partant(e)</b> ou <b>👎 pas pour moi</b> sous chaque activité. Tu peux aussi ajouter un mot avec 💬. Les réponses des trois apparaissent pour tout le monde, et le <a href="#programme">programme retenu</a> en bas de page se met à jour tout seul.</div>
+</section>
 
 <section>
   <h2>✈️ Vols easyJet</h2>
@@ -84,108 +102,211 @@
     <div class="card">
       <div class="small">Aller · ven. 18.12 · EZS1327</div>
       <div class="flight"><span class="t">20:00</span><span class="arrow"></span><span class="t">21:05</span></div>
-      <div class="small">Genève T1 → Nice <b>Terminal 2</b></div>
-      <div class="small" style="margin-top:6px"><span class="tag c">ce midi</span> FlightAware annonce ~20 min de retard : départ estimé 20:22, arrivée 21:26.</div>
+      <div class="small">Genève T1 → Nice Terminal 2 · FlightAware annonçait ~20 min de retard (18.12 à midi).</div>
     </div>
     <div class="card alert">
       <div class="small">Retour · dim. 20.12 · EZS1328</div>
       <div class="flight"><span class="t">21:20</span><span class="arrow"></span><span class="t">22:20</span></div>
-      <div class="small">Nice T2 → Genève · horaires de ta réservation (12.12)</div>
-      <div class="small" style="margin-top:6px"><span class="tag c">à vérifier</span> Ce vendredi, FlightAware donne pour l'EZS1328 un départ prévu à <b>21:50</b> (arrivée 22:50). Ouvre l'app easyJet et vérifie l'heure de dimanche.</div>
+      <div class="small"><span class="tag t-c">à vérifier</span> Ce vendredi, le même vol est programmé à 21:50. Vérifier l'heure de dimanche dans l'app easyJet.</div>
     </div>
   </div>
 </section>
 
 <section>
-  <h2>🌦️ Météo à Nice <span class="small">(Open-Meteo, relevé du 18.12 à midi)</span></h2>
+  <h2>🌦️ Météo à Nice</h2>
   <div class="card">
     <div class="wx">
-      <div><b>Sam. 19</b><div class="small">8–12 °C</div></div>
-      <div>
-        <div class="bars" id="sat"></div>
-        <div class="hours" id="h1"></div>
-      </div>
-      <div><b>Dim. 20</b><div class="small">9–15 °C</div></div>
-      <div>
-        <div class="bars" id="sun"></div>
-        <div class="hours" id="h2"></div>
-      </div>
+      <div><b>Sam.</b><div class="small">8–12 °C</div></div><div><div class="bars" id="sat"></div><div class="hours" id="h1"></div></div>
+      <div><b>Dim.</b><div class="small">9–15 °C</div></div><div><div class="bars" id="sunw"></div><div class="hours" id="h2"></div></div>
     </div>
-    <div class="legend"><span class="l1">sec (&lt; 30 %)</span><span class="l2">risque de pluie</span><span>hauteur = probabilité de pluie, 8 h → 21 h</span></div>
-    <p class="small" style="margin:10px 0 0"><b>En résumé :</b> samedi, matinée sèche puis averses dès midi, pluie l'après-midi (83 % à 15 h) et le soir, donc les activités à l'abri se font l'après-midi. Dimanche gris mais presque sec toute la journée, donc dehors. Coucher du soleil vers 16:55. À revérifier samedi matin.</p>
+    <p class="small" style="margin:8px 0 0">Les barres montrent le risque de pluie, heure par heure de 8 h à 21 h (en jaune : sec). <b>Samedi</b> : sec le matin, pluie dès midi, donc on cherche un abri pour l'après-midi. <b>Dimanche</b> : gris mais presque sec. Prévisions Open-Meteo du 18.12, à revoir samedi matin.</p>
   </div>
 </section>
 
 <section>
-  <h2>🗓️ Le programme</h2>
-
-  <div class="day">
-    <div class="dayhead fri"><b>Vendredi 18 · le départ</b><span class="small" style="color:#dbe6f3">tout est calé</span></div>
-    <ul class="tl">
-      <li><span class="h">16:01</span><div><div class="what">Départ de St-Légier vers le CHUV</div><div class="det">Train St-Légier 16:01, changement à Vevey (RE 16:14), puis M2 depuis Lausanne gare à 16:34 : arrivée au CHUV à <b>16:41</b>. C'est le dernier train qui arrive avant 17:00.</div></div></li>
-      <li><span class="h">17:00</span><div><div class="what">Tu récupères Anna au CHUV</div><div class="det">C'est dans l'agenda « Jonathan & Anna » (heure corrigée de 17:30 à 17:00).</div></div></li>
-      <li><span class="h">17:04</span><div><div class="what">M2 CHUV → Lausanne gare, puis <b>IR90 17:16</b> (voie 8) → Genève-Aéroport <b>18:05</b></div><div class="det">Train suivant : M2 17:11 + IR15 17:23 → 18:15. Si vous êtes en retard : M2 17:33 + IC1 17:46 → 18:37.</div><div class="alt">Horaires CFF vérifiés aujourd'hui. Avec seulement un petit bagage, il n'y a rien à déposer : allez directement au contrôle de sécurité. Fermeture de l'embarquement vers 19:30.</div></div></li>
-      <li><span class="h">20:00</span><div><div class="what">✈️ Vol EZS1327 Genève → Nice</div></div></li>
-      <li><span class="h">~21:30</span><div><div class="what">Arrivée au Terminal 2 → tram <b>ligne 2</b> jusqu'à <b>Grand Arénas</b> (2 arrêts), puis 4 min à pied</div><div class="det">OKKO Hotels Nice Aéroport, 147 bd René Cassin. Réception ouverte 24 h/24. 14,47 € de taxe de séjour à payer sur place.</div><div class="alt">Ticket : achète-le au distributeur du tram. Sur iPhone, l'app Lignes d'Azur ne fait que recharger une carte, elle ne vend pas de ticket.</div></div></li>
-    </ul>
-  </div>
-
-  <div class="day" style="margin-top:14px">
-    <div class="dayhead sat"><b>Samedi 19 · dehors le matin, à l'abri l'après-midi</b><span class="small" style="color:#eef4fb">averses dès midi</span></div>
-    <ul class="tl">
-      <li><span class="h">9:30</span><div><div class="what">Petit-déj, puis tram 3 vers le centre</div><div class="det">Le tram 3 part de Grand Arénas dans les deux sens : vers <b>Saint-Isidore</b> (chez Nano) et vers le centre (Magnan, Jean Médecin, Garibaldi, Port). Un passage toutes les 9-10 min le samedi. Nano et Eliyah peuvent prendre la même ligne depuis Saint-Isidore.</div></div></li>
-      <li><span class="h">11:00</span><div><div class="what kid">« Il faut sauver le père Noël », place Rossetti (Vieux-Nice)</div><div class="det">Spectacle gratuit de 35 min pour les 2-8 ans, à côté de la crèche géante. Tram 3, arrêt Garibaldi ou Cathédrale.</div><div class="alt"><span class="tag c">annulé s'il pleut</span> 35 % de risque à 11 h. Plan B : aller directement au Village de Noël.</div></div></li>
-      <li><span class="h">11:45</span><div><div class="what kid">Village de Noël, jardin Albert 1er / place Masséna</div><div class="det">Ouvert de 11h à 23h. Manège « Grand Sapin », coin des pichouï (jeux et jouets pour les petits), stand photo. Restauration place Masséna, ouverte de 11h à 23h.</div><div class="alt">Pour le déjeuner, restez dans le village ou le centre : la pluie arrive vers 12h-13h.</div></div></li>
-      <li><span class="h">14:00</span><div><div class="what">Après-midi à l'abri, au choix :</div>
-        <div class="det">① <b class="kid">Kid City</b> à Lingostière (590 bd du Mercantour, près de chez Nano) : parc de jeux couvert de 600 m², piscine à balles, toboggans. Environ 10-12 € par enfant, entrée gratuite pour les adultes.<br>
-        ② <b>Le Père Noël du Village</b> (de 14h à 19h le week-end, dans son chalet) puis un chocolat chaud au sec.<br>
-        ③ <b>Calme pour Anna</b> : à l'hôtel ou dans un café, pendant que la petite fait la sieste.</div>
-        <div class="alt">Kid City : horaires et prix trouvés sur des annuaires, à confirmer avec Nano. Elle connaît le coin et saura comment y aller.</div></div></li>
-      <li><span class="h">18:00</span><div><div class="what">Soirée tranquille</div><div class="det">Il pleuvra toute la soirée. Dîner près de chez Nano ou près de l'hôtel. Un enfant de 3 ans et demi se couche tôt : vous pouvez prolonger à deux ensuite.</div></div></li>
-    </ul>
-  </div>
-
-  <div class="day" style="margin-top:14px">
-    <div class="dayhead sun"><b>Dimanche 20 · la journée dehors</b><span class="small" style="color:#fff6e6">gris mais presque sec</span></div>
-    <ul class="tl">
-      <li><span class="h">9:30</span><div><div class="what">Grasse matinée et petit-déj</div><div class="det">Départ de la chambre possible jusqu'à 14h le week-end, et l'hôtel garde les bagages (réponse de l'OKKO par mail le 15.12).</div></div></li>
-      <li><span class="h">10:30</span><div><div class="what kid">Parc Phœnix (face à l'aéroport)</div><div class="det">Ouvert de 9h30 à 18h, dernière entrée à 17h. 5,50 € par adulte, gratuit pour les moins de 12 ans. Animaux, grande serre, jeux. Entrée uniquement côté tram : arrêt Parc Phœnix, à un arrêt de l'hôtel.</div><div class="alt">Il est fermé en cas de vigilance orange (pluie ou vent). Le dimanche s'y prête, sinon gardez-le pour le samedi après-midi.</div></div></li>
-      <li><span class="h">13:00</span><div><div class="what">Récupérer les bagages, déjeuner en ville</div><div class="det">Vous pouvez aussi laisser les bagages à l'hôtel jusqu'au soir et repasser les prendre en allant à l'aéroport.</div></div></li>
-      <li><span class="h">14:00</span><div><div class="what kid">Marionnettes « Lou Presèpi Nissart », église du Gésu (Vieux-Nice)</div><div class="det">Gratuit, à l'intérieur. Ensuite : Promenade des Anglais, village de Noël (ouvert de 11h à 21h), Père Noël de 14h à 19h.</div><div class="alt">Autre idée : la patinoire Miroir des Glaces (espace Jacques Médecin, de 11h à 22h), avec un jardin de glace pour les petits. 8 € par adulte, 6 € par enfant de 3 à 12 ans, patins compris. Luge : 5 € les 2 descentes.</div></div></li>
-      <li><span class="h">17:00</span><div><div class="what">Chorale à la cathédrale, place Rossetti, au coucher du soleil, puis au revoir à Nano et Eliyah</div></div></li>
-      <li><span class="h">19:00</span><div><div class="what">Tram 2 → Aéroport Terminal 2</div><div class="det">Être au terminal vers <b>19:45</b> si le vol part à 21:20, ou vers 20:15 s'il part à 21:50.</div></div></li>
-      <li><span class="h">21:20</span><div><div class="what">✈️ EZS1328 → Genève (atterrissage 22:20)</div><div class="det">Trains Genève-Aéroport → Lausanne : 23:00, 23:11, 23:29, 00:26. <b>Aucun train pour St-Légier avant 5:41.</b></div><div class="alt"><span class="tag c">à décider</span> Où dormez-vous dimanche soir ?</div></div></li>
-    </ul>
+  <h2>🚗 Vendredi : départ</h2>
+  <div class="day"><div class="dayhead fri"><b>Vendredi 18 décembre</b></div>
+    <div class="slot">
+      <div class="fixed"><b>~16:30</b> · Jonathan part de St-Légier en voiture (23 km, environ 20 min).</div>
+      <div class="fixed"><b>17:00</b> · Jonathan récupère Anna au CHUV, puis direction l'aéroport de Genève par l'autoroute (64 km : 50 min sans trafic, plutôt 1h15 à 1h40 un vendredi à cette heure). <b>Arrivée vers 18:15-18:40.</b></div>
+      <div class="fixed"><b>Parking P51</b> · le moins cher de l'aéroport d'après le comparatif de novembre (30 CHF pour 1 jour, 81 CHF pour 4 jours, plus 10 CHF de réservation ResaPark). Avec le petit bagage seulement : direct au contrôle de sécurité, l'embarquement ferme vers 19:30.</div>
+      <div class="fixed"><b>~21:30</b> · Arrivée au Terminal 2 de Nice. Tram ligne 2 jusqu'à Grand Arénas (2 arrêts), puis 4 min à pied jusqu'à l'OKKO (réception ouverte 24 h/24). Ticket au distributeur.</div>
+    </div>
   </div>
 </section>
 
 <section>
-  <h2>✅ Avant de partir</h2>
-  <div class="card">
-    <ul class="todo" style="margin:0;padding-left:18px">
-      <li>Vérifier l'heure du vol retour dans l'app easyJet (21:20 ou 21:50 ?).</li>
-      <li>Carte d'identité ou passeport valide pour vous deux.</li>
-      <li>Parapluie et K-way pour samedi. Un petit cadeau pour Eliyah ?</li>
-      <li>Nano t'a appelé à 11:46 et vous ne vous êtes pas encore parlé : rappelle-la et cale samedi matin avec elle (heure, lieu, Kid City ou non).</li>
-    </ul>
-  </div>
+  <h2>🗳️ Samedi et dimanche : on choisit ensemble</h2>
+  <div id="days"></div>
+</section>
+
+<section id="programme">
+  <h2>📋 Programme retenu</h2>
+  <div class="card"><div id="summary"></div>
+  <p class="small" style="margin:8px 0 0">Une activité est retenue quand personne n'a dit 👎. ✅ = les trois sont partants.</p></div>
+</section>
+
+<section>
+  <h2>✅ À régler</h2>
+  <div class="card"><ul style="margin:0;padding-left:18px">
+    <li>Heure du vol retour dimanche : vérifier dans l'app easyJet (21:20 ou 21:50 ?).</li>
+    <li>Pièces d'identité pour Jonathan et Anna. Parapluie ou K-way pour samedi.</li>
+    <li>Nano : vers quelle heure elle arrive à l'hôtel samedi et dimanche matin.</li>
+  </ul></div>
 </section>
 
 <footer>
-  Sources : horaires CFF (transport.opendata.ch, 18.12) · FlightAware EZS1327/EZS1328 (18.12) · Open-Meteo (18.12) · <a href="https://www.nice.fr/noel-a-nice/">nice.fr/noel-a-nice</a> (programme, village, patinoire) · <a href="https://www.parc-phoenix.org/le-parc/infos-pratiques/">parc-phoenix.org</a> · fiche horaire du tram 3 de Lignes d'Azur · mail de l'OKKO (15.12) · Kid City : annuaires (ptitexplorer, recreanice), à confirmer.<br>
-  Pas vérifié : horaires précis des trams de Nice le soir, restaurants.
+  Sources : programme de Noël de la ville (<a href="https://www.nice.fr/noel-a-nice/">nice.fr/noel-a-nice</a>), <a href="https://www.parc-phoenix.org/le-parc/infos-pratiques/">parc-phoenix.org</a>, fiche horaire du tram 3 (Lignes d'Azur), FlightAware et Open-Meteo (18.12), mail de l'hôtel OKKO (15.12), itinéraires routiers OSRM. Kid City : horaires et prix trouvés sur des annuaires, à confirmer. Pas vérifié : restaurants, horaires précis des trams le soir.
 </footer>
 </main>
 
 <script>
-const sat=[0,0,13,35,40,48,68,83,73,73,75,75,63,68];
-const sun=[8,15,20,24,27,28,25,19,13,8,3,0,0,0];
-function draw(id,hid,arr){
-  const b=document.getElementById(id),h=document.getElementById(hid);
-  arr.forEach((p,i)=>{const d=document.createElement('div');d.className='bar'+(p<30?' dry':'');d.style.height=Math.max(6,p)+'%';d.title=(8+i)+'h : '+p+' %';b.appendChild(d);
-    const s=document.createElement('div');s.textContent=(8+i);h.appendChild(s);});
+const TOPIC = "nice-wknd-15cecdec0cc0f71f";
+const PEOPLE = ["Jonathan","Anna","Nano"];
+
+const DAYS = [
+ {id:"sat", cls:"sat", title:"Samedi 19 décembre", sub:"sec le matin, pluie l'après-midi",
+  slots:[
+   {name:"Matin", fixed:"<b>~9:30</b> · Petit-déj. Nano et Eliyah nous rejoignent à l'hôtel (tram 3 direct depuis Saint-Isidore jusqu'à Grand Arénas)."},
+   {name:"Fin de matinée (au sec)", acts:[
+     {id:"s-spectacle", t:"Spectacle « Il faut sauver le père Noël »", d:"11:00 à 11:35, place Rossetti (Vieux-Nice), à côté de la crèche géante. Pour les 2-8 ans, parfait pour Eliyah.", m:"Gratuit · tram 3 jusqu'au centre", tags:[["t-free","gratuit"],["t-c","annulé s'il pleut"]]},
+     {id:"s-village", t:"Village de Noël (jardin Albert 1er / place Masséna)", d:"Ouvert de 11h à 23h. Manège « Grand Sapin », coin des pichouï (jeux et jouets pour les petits), stand photo, chalets.", m:"Entrée libre · on peut manger sur place (place Masséna, de 11h à 23h)", tags:[["t-free","entrée libre"],["t-dry","dehors"]]},
+     {id:"s-glace", t:"Patinoire Miroir des Glaces + luge", d:"Espace Jacques Médecin, de 11h à 23h. Jardin de glace pour les plus petits, piste de luge pour enfants. Séances de 20 min le week-end.", m:"8 € par adulte, 6 € par enfant de 3 à 12 ans (patins compris) · luge : 5 € les 2 descentes", tags:[["t-dry","dehors"]]}
+   ]},
+   {name:"Déjeuner", acts:[
+     {id:"s-dej-village", t:"Déjeuner au village de Noël ou dans le centre", d:"On reste au centre avant la pluie (elle arrive vers 12h-13h).", m:"Lieu à choisir sur place", tags:[]}
+   ]},
+   {name:"Après-midi (à l'abri)", acts:[
+     {id:"s-kidcity", t:"Kid City (parc de jeux couvert)", d:"Lingostière, 590 bd du Mercantour, près de chez Nano. 600 m², piscine à balles, toboggans. Eliyah s'y défoule pendant que les adultes papotent.", m:"≈ 10-12 € par enfant, gratuit pour les adultes · horaires et prix d'après des annuaires, à confirmer", tags:[["t-wet","à l'abri"]]},
+     {id:"s-perenoel", t:"Voir le Père Noël au village", d:"Il est dans son chalet de 14h à 19h le week-end. Ensuite un chocolat chaud à l'abri.", m:"Gratuit (photo : 5 €)", tags:[["t-free","gratuit"],["t-c","dehors, prévoir parapluie"]]},
+     {id:"s-phoenix", t:"Parc Phœnix (la grande serre)", d:"À 1 arrêt de tram de l'hôtel. Grande serre tropicale à l'abri, animaux. Ouvert de 9h30 à 18h, dernière entrée à 17h.", m:"5,50 € par adulte, gratuit pour les moins de 12 ans · fermé en cas de vigilance orange", tags:[["t-wet","en partie à l'abri"]]},
+     {id:"s-calme", t:"Pause calme (hôtel, sieste de la petite)", d:"Un moment au calme, à l'hôtel ou dans un café, pendant qu'Eliyah fait la sieste.", m:"", tags:[["t-wet","à l'abri"]]}
+   ]},
+   {name:"Soir", acts:[
+     {id:"s-diner", t:"Dîner tous ensemble, tôt", d:"Près de l'hôtel ou près de chez Nano, pour que la petite rentre se coucher tôt. Ensuite, soirée à deux.", m:"Pluie prévue toute la soirée", tags:[["t-wet","à l'abri"]]}
+   ]}
+  ]},
+ {id:"sun", cls:"sun", title:"Dimanche 20 décembre", sub:"gris mais presque sec",
+  slots:[
+   {name:"Matin", fixed:"<b>~9:30</b> · Petit-déj. Nano et Eliyah nous rejoignent à l'hôtel. On peut quitter la chambre jusqu'à 14h, et l'hôtel garde les bagages jusqu'au soir."},
+   {name:"Matinée", acts:[
+     {id:"d-phoenix", t:"Parc Phœnix", d:"Juste à côté de l'hôtel (1 arrêt de tram). Animaux, serre, aires de jeux. Ouvert de 9h30 à 18h.", m:"5,50 € par adulte, gratuit pour les moins de 12 ans", tags:[["t-dry","dehors"]]},
+     {id:"d-prom", t:"Balade sur la Promenade des Anglais / plage", d:"Promenade au bord de la mer, galets, un café face à la mer.", m:"Gratuit", tags:[["t-free","gratuit"],["t-dry","dehors"]]},
+     {id:"d-chateau", t:"Colline du Château", d:"Vue sur la baie, cascade, grande aire de jeux en haut.", m:"Gratuit · non vérifié : l'ascenseur pour monter avec une poussette", tags:[["t-free","gratuit"],["t-dry","dehors"]]}
+   ]},
+   {name:"Déjeuner", acts:[
+     {id:"d-dej", t:"Déjeuner dans le Vieux-Nice (socca, pissaladière…)", d:"Spécialités niçoises à partager.", m:"Lieu à choisir sur place", tags:[]}
+   ]},
+   {name:"Après-midi", acts:[
+     {id:"d-marionnettes", t:"Marionnettes « Lou Presèpi Nissart »", d:"14h, église du Gésu (Vieux-Nice), à l'intérieur. Spectacle de Noël niçois par La Ciamada Nissarda.", m:"Gratuit", tags:[["t-free","gratuit"],["t-wet","à l'intérieur"]]},
+     {id:"d-village", t:"Village de Noël + Père Noël", d:"Village ouvert de 11h à 21h, Père Noël de 14h à 19h.", m:"Entrée libre", tags:[["t-free","entrée libre"],["t-dry","dehors"]]},
+     {id:"d-glace", t:"Patinoire Miroir des Glaces", d:"Ouverte de 11h à 22h, avec jardin de glace pour les petits et luge.", m:"8 € par adulte, 6 € par enfant de 3 à 12 ans · luge 5 €", tags:[["t-dry","dehors"]]},
+     {id:"d-chorale", t:"Chorale à la cathédrale Sainte-Réparate", d:"17h, place Rossetti, au coucher du soleil. Puis on se dit au revoir.", m:"Gratuit", tags:[["t-free","gratuit"]]}
+   ]},
+   {name:"Soir", fixed:"<b>~19:00</b> · Bagages récupérés à l'hôtel, puis tram ligne 2 jusqu'au Terminal 2. Être à l'aéroport vers <b>19:45</b> si le vol part à 21:20.<br><b>~22:20</b> · Atterrissage à Genève, voiture au P51, retour par l'autoroute (≈ 50 min jusqu'à Lausanne, ≈ 1h jusqu'à St-Légier)."}
+  ]}
+];
+
+let me = new URLSearchParams(location.search).get("moi");
+if(me){ me = PEOPLE.find(p=>p.toLowerCase()===me.toLowerCase()) || null; if(me) localStorage.setItem("me",me); }
+me = me || localStorage.getItem("me");
+let votes = {};
+
+function key(a,p){return a+"|"+p}
+function apply(o){ const k=key(o.a,o.v), cur=votes[k]; if(!cur || cur.t<=o.t) votes[k]={x:o.x,c:o.c||"",t:o.t}; }
+function applySnap(s){ for(const k in s){ const [a,v]=k.split("|"); apply({a,v,...s[k]}); } }
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function render(){
+  document.querySelectorAll(".pbtn").forEach(b=>b.classList.toggle("on",b.dataset.p===me));
+  const focused=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.ci:null;
+  if(focused) return; // ne pas effacer un commentaire en cours de saisie
+  const root=document.getElementById("days"); root.innerHTML="";
+  for(const d of DAYS){
+    const div=document.createElement("div"); div.className="day";
+    let h=`<div class="dayhead ${d.cls}"><b>${d.title}</b> <span class="small" style="color:#fff;opacity:.85">· ${d.sub}</span></div>`;
+    for(const s of d.slots){
+      h+=`<div class="slot"><h4>${s.name}</h4>`;
+      if(s.fixed) h+=`<div class="fixed">${s.fixed}</div>`;
+      for(const a of (s.acts||[])){
+        const vs=PEOPLE.map(p=>[p,votes[key(a.id,p)]]);
+        const ups=vs.filter(v=>v[1]&&v[1].x===1).length, downs=vs.filter(v=>v[1]&&v[1].x===-1).length;
+        const mine=me&&votes[key(a.id,me)];
+        const cls=downs?"no":(ups?"yes":"");
+        const cm=vs.filter(v=>v[1]&&v[1].c).map(v=>`<div>💬 <b>${v[0]}</b> : ${esc(v[1].c)}</div>`).join("");
+        h+=`<div class="act ${cls}" id="a-${a.id}">
+          <div class="ttl">${a.t}</div>
+          <div>${a.tags.map(t=>`<span class="tag ${t[0]}">${t[1]}</span>`).join("")}</div>
+          <div class="det">${a.d}</div>${a.m?`<div class="meta">${a.m}</div>`:""}
+          <div class="votes">
+            <button class="vb up ${mine&&mine.x===1?"on":""}" data-a="${a.id}" data-x="1">👍</button>
+            <button class="vb down ${mine&&mine.x===-1?"on":""}" data-a="${a.id}" data-x="-1">👎</button>
+            <button class="linkbtn" data-c="${a.id}">💬 un mot</button>
+            <div class="who3">${vs.map(v=>`<span class="pill ${v[1]?(v[1].x===1?"up":v[1].x===-1?"down":""):""}">${v[0]} ${v[1]?(v[1].x===1?"👍":v[1].x===-1?"👎":"…"):"…"}</span>`).join("")}</div>
+          </div>
+          <input class="cmt" data-ci="${a.id}" maxlength="200" placeholder="Ton commentaire, puis Entrée" value="${esc(mine?mine.c:"")}">
+          ${cm?`<div class="cmts">${cm}</div>`:""}
+        </div>`;
+      }
+      h+=`</div>`;
+    }
+    div.innerHTML=h; root.appendChild(div);
+  }
+  let s="";
+  for(const d of DAYS){
+    s+=`<h3>${d.title}</h3><ul class="sum" style="margin:0;padding-left:18px">`;
+    for(const sl of d.slots){
+      if(sl.fixed){ s+=`<li class="small">${sl.name} : ${sl.fixed.replace(/<br>/g," ")}</li>`; continue; }
+      const kept=sl.acts.map(a=>{const vs=PEOPLE.map(p=>votes[key(a.id,p)]);return {a,up:vs.filter(v=>v&&v.x===1).length,down:vs.filter(v=>v&&v.x===-1).length}})
+        .filter(o=>o.up>0&&o.down===0).sort((x,y)=>y.up-x.up);
+      s+=`<li><b>${sl.name}</b> : ${kept.length?kept.map(o=>`${o.up===3?'<span class="ok3">✅ </span>':''}${o.a.t} <span class="small">(${o.up}/3 👍)</span>`).join(" · "):'<span class="small">pas encore choisi</span>'}</li>`;
+    }
+    s+=`</ul>`;
+  }
+  document.getElementById("summary").innerHTML=s;
 }
-draw('sat','h1',sat);draw('sun','h2',sun);
+
+async function pull(){
+  try{
+    const r=await fetch(`https://ntfy.sh/${TOPIC}/json?poll=1&since=all`,{cache:"no-store"});
+    const txt=await r.text();
+    const msgs=txt.trim().split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return {}}}).filter(m=>m.event==="message").sort((a,b)=>a.time-b.time);
+    for(const m of msgs){ try{ const o=JSON.parse(m.message); if(o.snap) applySnap(o.snap); else if(o.a&&o.v) apply(o);}catch(e){} }
+    for(const o of JSON.parse(localStorage.getItem("pending")||"[]")) apply(o);
+    document.getElementById("sync").textContent="à jour · "+new Date().toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
+    render();
+  }catch(e){ document.getElementById("sync").textContent="hors ligne, nouvel essai…"; }
+}
+async function push(o){
+  const pend=JSON.parse(localStorage.getItem("pending")||"[]"); pend.push(o); localStorage.setItem("pending",JSON.stringify(pend));
+  try{
+    const r=await fetch(`https://ntfy.sh/${TOPIC}`,{method:"POST",body:JSON.stringify(o)});
+    if(!r.ok) throw new Error(r.status);
+    localStorage.setItem("pending",JSON.stringify(JSON.parse(localStorage.getItem("pending")||"[]").filter(p=>p.t!==o.t)));
+    document.getElementById("sync").textContent="enregistré ✓";
+  }catch(e){ document.getElementById("sync").textContent="pas de réseau, réessaiera"; }
+}
+async function flush(){ for(const o of JSON.parse(localStorage.getItem("pending")||"[]")){ try{ const r=await fetch(`https://ntfy.sh/${TOPIC}`,{method:"POST",body:JSON.stringify(o)}); if(r.ok) localStorage.setItem("pending",JSON.stringify(JSON.parse(localStorage.getItem("pending")||"[]").filter(p=>p.t!==o.t))); }catch(e){} } }
+function vote(a,x,c){
+  if(!me){ alert("Choisis d'abord ton prénom en haut de la page 🙂"); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  const cur=votes[key(a,me)]||{x:0,c:""};
+  const o={a,v:me,x:(x===undefined?cur.x:x),c:(c===undefined?cur.c:c),t:Date.now()};
+  apply(o); if(document.activeElement) document.activeElement.blur(); render(); push(o);
+}
+
+document.addEventListener("click",e=>{
+  const p=e.target.closest(".pbtn"); if(p){ me=p.dataset.p; localStorage.setItem("me",me); render(); return; }
+  const v=e.target.closest(".vb"); if(v){ const x=+v.dataset.x, cur=me&&votes[key(v.dataset.a,me)]; vote(v.dataset.a, cur&&cur.x===x?0:x); return; }
+  const c=e.target.closest("[data-c]"); if(c){ document.getElementById("a-"+c.dataset.c).classList.toggle("open"); const i=document.querySelector(`[data-ci="${c.dataset.c}"]`); i&&i.focus(); }
+});
+document.addEventListener("keydown",e=>{ const i=e.target.closest&&e.target.closest(".cmt"); if(i&&e.key==="Enter"){ vote(i.dataset.ci,undefined,i.value.trim()); }});
+
+const sat=[0,0,13,35,40,48,68,83,73,73,75,75,63,68], sun=[8,15,20,24,27,28,25,19,13,8,3,0,0,0];
+function draw(id,hid,arr){const b=document.getElementById(id),h=document.getElementById(hid);arr.forEach((p,i)=>{const d=document.createElement('div');d.className='bar'+(p<30?' dry':'');d.style.height=Math.max(6,p)+'%';d.title=(8+i)+' h : '+p+' %';b.appendChild(d);const s=document.createElement('div');s.textContent=8+i;h.appendChild(s);});}
+draw('sat','h1',sat); draw('sunw','h2',sun);
+
+render(); flush().then(pull); setInterval(pull,15000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pull(); });
 </script>
 </body>
 </html>
