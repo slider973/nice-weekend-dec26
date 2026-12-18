@@ -214,7 +214,6 @@ let votes = {};
 
 function key(a,p){return a+"|"+p}
 function apply(o){ const k=key(o.a,o.v), cur=votes[k]; if(!cur || cur.t<=o.t) votes[k]={x:o.x,c:o.c||"",t:o.t}; }
-function applySnap(s){ for(const k in s){ const [a,v]=k.split("|"); apply({a,v,...s[k]}); } }
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 function render(){
@@ -266,32 +265,35 @@ function render(){
   document.getElementById("summary").innerHTML=s;
 }
 
+const DB="https://textdb.dev/api/data/"+TOPIC+"-";
+function myDoc(){ return JSON.parse(localStorage.getItem("doc-"+me)||"{}"); }
 async function pull(){
   try{
-    const r=await fetch(`https://ntfy.sh/${TOPIC}/json?poll=1&since=all`,{cache:"no-store"});
-    const txt=await r.text();
-    const msgs=txt.trim().split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return {}}}).filter(m=>m.event==="message").sort((a,b)=>a.time-b.time);
-    for(const m of msgs){ try{ const o=JSON.parse(m.message); if(o.snap) applySnap(o.snap); else if(o.a&&o.v) apply(o);}catch(e){} }
-    for(const o of JSON.parse(localStorage.getItem("pending")||"[]")) apply(o);
+    const res=await Promise.all(PEOPLE.map(p=>fetch(DB+p,{cache:"no-store"}).then(r=>r.ok?r.text():"").catch(()=>null)));
+    if(res.every(r=>r===null)) throw new Error("offline");
+    res.forEach((txt,i)=>{ if(!txt) return; try{ const d=JSON.parse(txt); for(const a in (d.votes||{})) apply({a,v:PEOPLE[i],...d.votes[a]}); }catch(e){} });
+    if(me){ const d=myDoc(); for(const a in d) apply({a,v:me,...d[a]}); }
     document.getElementById("sync").textContent="à jour · "+new Date().toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
     render();
   }catch(e){ document.getElementById("sync").textContent="hors ligne, nouvel essai…"; }
 }
-async function push(o){
-  const pend=JSON.parse(localStorage.getItem("pending")||"[]"); pend.push(o); localStorage.setItem("pending",JSON.stringify(pend));
+async function push(){
+  if(!me) return;
+  const mine={}; for(const k in votes){ const [a,v]=k.split("|"); if(v===me) mine[a]=votes[k]; }
+  localStorage.setItem("doc-"+me,JSON.stringify(mine)); localStorage.setItem("dirty","1");
   try{
-    const r=await fetch(`https://ntfy.sh/${TOPIC}`,{method:"POST",body:JSON.stringify(o)});
+    const r=await fetch(DB+me,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({person:me,t:Date.now(),votes:mine})});
     if(!r.ok) throw new Error(r.status);
-    localStorage.setItem("pending",JSON.stringify(JSON.parse(localStorage.getItem("pending")||"[]").filter(p=>p.t!==o.t)));
+    localStorage.removeItem("dirty");
     document.getElementById("sync").textContent="enregistré ✓";
   }catch(e){ document.getElementById("sync").textContent="pas de réseau, réessaiera"; }
 }
-async function flush(){ for(const o of JSON.parse(localStorage.getItem("pending")||"[]")){ try{ const r=await fetch(`https://ntfy.sh/${TOPIC}`,{method:"POST",body:JSON.stringify(o)}); if(r.ok) localStorage.setItem("pending",JSON.stringify(JSON.parse(localStorage.getItem("pending")||"[]").filter(p=>p.t!==o.t))); }catch(e){} } }
+async function flush(){ if(me && localStorage.getItem("dirty")){ const d=myDoc(); for(const a in d) apply({a,v:me,...d[a]}); await push(); } }
 function vote(a,x,c){
   if(!me){ alert("Choisis d'abord ton prénom en haut de la page 🙂"); window.scrollTo({top:0,behavior:"smooth"}); return; }
   const cur=votes[key(a,me)]||{x:0,c:""};
   const o={a,v:me,x:(x===undefined?cur.x:x),c:(c===undefined?cur.c:c),t:Date.now()};
-  apply(o); if(document.activeElement) document.activeElement.blur(); render(); push(o);
+  apply(o); if(document.activeElement) document.activeElement.blur(); render(); push();
 }
 
 document.addEventListener("click",e=>{
@@ -305,7 +307,7 @@ const sat=[0,0,13,35,40,48,68,83,73,73,75,75,63,68], sun=[8,15,20,24,27,28,25,19
 function draw(id,hid,arr){const b=document.getElementById(id),h=document.getElementById(hid);arr.forEach((p,i)=>{const d=document.createElement('div');d.className='bar'+(p<30?' dry':'');d.style.height=Math.max(6,p)+'%';d.title=(8+i)+' h : '+p+' %';b.appendChild(d);const s=document.createElement('div');s.textContent=8+i;h.appendChild(s);});}
 draw('sat','h1',sat); draw('sunw','h2',sun);
 
-render(); flush().then(pull); setInterval(pull,15000);
+render(); flush().then(pull); setInterval(()=>{flush();pull();},15000);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pull(); });
 </script>
 </body>
